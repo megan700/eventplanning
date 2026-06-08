@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vow &amp; Venue — Wedding Checklist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/checklist.css" />
+</head>
+<body>
+  <div class="top-bar"></div>
+  <nav class="nav">
+    <span class="nav-logo">Vow &amp; Venue</span>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html" onclick="sessionStorage.setItem('openChat','1')">Plan</a>
+      <a class="nav-link active" href="checklist.html">Checklist</a>
+      <a class="nav-link disabled" href="results.html" id="nav-results-link">Results</a>
+      <a class="nav-link" href="contracts.html">Contracts</a>
+      <button class="collab-btn" id="collab-nav-btn" onclick="openCollabPanel()" style="display:none">
+        <span>Team</span>
+        <div class="collab-avatars" id="nav-avatars"></div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SETUP SCREEN -->
+  <div class="setup-screen active" id="setup-screen">
+    <p class="setup-eyebrow">Let's get set up</p>
+    <div class="setup-title">A few questions before we begin</div>
+    <div class="red-rule"></div>
+    <p class="setup-sub">Your answers shape the checklist — the tasks, the language, and who gets looped in.</p>
+
+    <div class="setup-field">
+      <label class="setup-label">How should we refer to you?</label>
+      <div class="style-options">
+        <div class="style-opt selected" onclick="selectOpt(this,'couple','bride &amp; groom')">Bride &amp; Groom</div>
+        <div class="style-opt" onclick="selectOpt(this,'couple','brides')">Two Brides</div>
+        <div class="style-opt" onclick="selectOpt(this,'couple','grooms')">Two Grooms</div>
+        <div class="style-opt" onclick="selectOpt(this,'couple','partners')">Partners</div>
+      </div>
+    </div>
+
+    <div class="setup-field">
+      <label class="setup-label">How are you thinking about invitations?</label>
+      <div class="style-options">
+        <div class="style-opt selected" onclick="selectOpt(this,'invite','traditional')">All paper, letterpress if possible</div>
+        <div class="style-opt" onclick="selectOpt(this,'invite','mixed')">Paper invites, digital save-the-dates</div>
+        <div class="style-opt" onclick="selectOpt(this,'invite','digital')">Fully digital is fine</div>
+      </div>
+    </div>
+
+    <div class="setup-field">
+      <label class="setup-label">Who is helping you plan? <span style="opacity:0.4;font-style:italic">(optional)</span></label>
+      <div class="collab-adder">
+        <input type="text" id="collab-input" placeholder="Mom, Sarah, Kate — separate with commas"
+               onkeydown="if(event.key==='Enter')addCollab()">
+        <button class="add-btn" onclick="addCollab()">Add →</button>
+      </div>
+      <div class="collabs-list" id="collabs-list"></div>
+      <p class="share-hint">Each person gets their own role and a private share link — they can check off tasks directly without seeing each other's links.</p>
+    </div>
+
+    <button class="begin-btn" onclick="beginChecklist()">Open my checklist →</button>
+  </div>
+
+  <!-- CHECKLIST SCREEN -->
+  <div class="checklist-screen" id="checklist-screen">
+    <div class="hero">
+      <div class="hero-script">Every detail, in order.</div>
+      <div class="red-rule" style="margin:14px auto"></div>
+      <div class="hero-sub" id="hero-sub">Tasks unlock by phase — focus on what matters right now.</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label">Overall progress</span>
+        <span class="progress-count" id="progress-count">0 of 34 complete</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="phase-tabs" id="phase-tabs"></div>
+    <div class="checklist-body" id="checklist-body"></div>
+  </div>
+
+  <!-- COLLAB PANEL -->
+  <div class="panel-overlay" id="collab-overlay" onclick="closeCollabPanel(event)">
+    <div class="panel">
+      <button class="panel-close" onclick="closeCollabPanel()">×</button>
+      <div class="panel-title">Planning team</div>
+      <div class="panel-sub">Share a link so collaborators can check off tasks. You control what they can see and edit.</div>
+      <div id="panel-collab-list"></div>
+      <div class="collab-adder" style="margin-top:16px">
+        <input type="text" id="panel-collab-input" placeholder="Add another person"
+               onkeydown="if(event.key==='Enter')addCollabFromPanel()">
+        <button class="add-btn" onclick="addCollabFromPanel()">Add →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/checklist.js"></script>
+</body>
+</html>

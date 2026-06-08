@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vow &amp; Venue — Wedding Planning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <nav class="nav">
+    <span class="nav-logo">Vow&nbsp;&amp;&nbsp;Venue</span>
+    <div class="nav-right">
+      <a class="nav-link active" href="index.html" onclick="sessionStorage.setItem('openChat','1')">Plan</a>
+      <a class="nav-link" href="checklist.html">Checklist</a>
+      <a class="nav-link disabled" href="results.html" id="nav-results-link">Results</a>
+      <a class="nav-link" href="contracts.html">Contracts</a>
+    </div>
+  </nav>
+
+  <!-- PURCHASE SCREEN -->
+  <div id="screen-purchase" class="screen active">
+    <section class="purchase-wrap">
+
+      <!-- Ghost ornament -->
+      <svg class="hero-ornament" width="520" height="520" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="260" cy="260" r="240" stroke="#02182b" stroke-width="1"/>
+        <circle cx="260" cy="260" r="190" stroke="#02182b" stroke-width="1"/>
+        <circle cx="260" cy="260" r="130" stroke="#02182b" stroke-width="1"/>
+        <circle cx="260" cy="260" r="60"  stroke="#02182b" stroke-width="1"/>
+        <line x1="260" y1="0" x2="260" y2="520" stroke="#02182b" stroke-width="1"/>
+        <line x1="0" y1="260" x2="520" y2="260" stroke="#02182b" stroke-width="1"/>
+        <line x1="90" y1="90" x2="430" y2="430" stroke="#02182b" stroke-width="0.5"/>
+        <line x1="430" y1="90" x2="90" y2="430" stroke="#02182b" stroke-width="0.5"/>
+      </svg>
+
+      <p class="eyebrow">Full-service wedding planning</p>
+      <p class="setup-line">Plan your</p>
+      <div class="script">day.</div>
+      <div class="red-rule"></div>
+      <p class="sub">Answer a few questions about your vision — date, location, budget, style. We'll search thousands of vendors and return a curated shortlist in under a minute.</p>
+
+      <div class="how-it-works">
+        <div class="how-step">
+          <span class="how-num">01</span>
+          <span class="how-label">Chat with our planner</span>
+        </div>
+        <div class="how-divider"></div>
+        <div class="how-step">
+          <span class="how-num">02</span>
+          <span class="how-label">Get your vendor shortlist</span>
+        </div>
+        <div class="how-divider"></div>
+        <div class="how-step">
+          <span class="how-num">03</span>
+          <span class="how-label">Review &amp; book with confidence</span>
+        </div>
+      </div>
+
+      <!-- Flourish -->
+      <div class="flourish">
+        <div class="flourish-line"></div>
+        <div class="flourish-dot red"></div>
+        <div class="flourish-dot blue"></div>
+        <div class="flourish-dot red"></div>
+        <div class="flourish-line"></div>
+      </div>
+
+      <div class="price-box">
+        <div class="price-num">$299</div>
+        <div class="price-sub">One-time payment</div>
+        <div class="price-note">3 full planning runs · top up anytime</div>
+      </div>
+
+      <button class="btn-navy" onclick="purchase()" style="margin-top: 28px;">Purchase &amp; Begin</button>
+    </section>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div id="screen-chat" class="screen">
+    <div class="chat-body">
+      <div class="chat-log" id="chat-log" aria-live="polite">
+        <div class="chat-welcome-banner" id="chat-welcome-banner">
+          <div class="chat-welcome-script">Vow &amp; Venue</div>
+          <p class="chat-welcome-sub">Tell us about your perfect day — we'll handle the rest.</p>
+          <div class="chat-welcome-rule"></div>
+        </div>
+      </div>
+      <div class="intake-panel" id="intake-panel"></div>
+    </div>
+    <div class="chat-footer">
+      <div class="topup-bar" id="topup-bar">
+        <span>You're on your last credit.</span>
+        <button class="topup-btn" onclick="topup()">Top up</button>
+      </div>
+      <div class="input-row">
+        <textarea
+          class="msg-input"
+          id="msg-input"
+          rows="1"
+          placeholder="Type your answer…"
+          onkeydown="onKey(event)"
+          oninput="autoResize(this)"
+          aria-label="Your message"
+        ></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMsg()">Send</button>
+      </div>
+
+      <!-- Pinterest mood board widget — appears after style question -->
+      <div class="pinterest-widget" id="pinterest-widget" style="display:none">
+        <div class="pinterest-widget-header">
+          <span class="pinterest-label">Pinterest board</span>
+          <span class="pinterest-hint" style="margin:0">optional · helps us match your vibe</span>
+        </div>
+        <div class="pinterest-input-row">
+          <input
+            class="pinterest-input"
+            id="pinterest-input"
+            type="url"
+            placeholder="pinterest.com/you/wedding-inspo/"
+            aria-label="Pinterest board URL"
+          />
+          <button class="pinterest-analyze-btn" id="pinterest-btn" onclick="analyzePinterest()">
+            Analyze →
+          </button>
+        </div>
+        <div class="mood-board" id="mood-board">
+          <div class="mood-board-palette" id="mood-palette"></div>
+          <div class="mood-board-mood" id="mood-label"></div>
+          <div class="mood-board-summary" id="mood-summary"></div>
+          <div class="mood-board-keywords" id="mood-keywords"></div>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitIntake()">
+        Find my vendors →
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN (inline polling state; real results in results.html) -->
+  <div id="screen-results" class="screen">
+    <div class="results-body" id="results-body"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

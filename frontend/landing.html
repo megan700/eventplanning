@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vow &amp; Venue — You handle the fun stuff.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fffcf3;
+      --navy: #02182b;
+      --blue: #98c1d9;
+      --red: #f8333c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--ivory); font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .top-bar { height: 3px; background: var(--navy); }
+
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 32px 56px; border-bottom: 1px solid rgba(2,24,43,0.1);
+    }
+    .nav-logo { font-size: 12px; font-weight: 400; letter-spacing: 0.45em; color: var(--navy); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 44px; list-style: none; }
+    .nav-links a { font-size: 11px; font-weight: 300; letter-spacing: 0.28em; color: var(--navy); text-decoration: none; text-transform: uppercase; opacity: 0.5; }
+    .nav-links a:hover { opacity: 1; }
+
+    .hero {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 80px 48px 64px; position: relative; overflow: hidden;
+    }
+    .bg-ornament { position: absolute; right: -30px; top: 40px; opacity: 0.03; pointer-events: none; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.5em; color: var(--blue); text-transform: uppercase; font-weight: 400; margin-bottom: 48px; }
+    .rule-top { width: 1px; height: 44px; background: rgba(2,24,43,0.18); margin: 0 auto 48px; }
+
+    .headline { max-width: 700px; }
+    .line-small {
+      display: block; font-size: clamp(14px, 2.2vw, 19px); font-weight: 300;
+      color: var(--navy); letter-spacing: 0.34em; text-transform: uppercase;
+      line-height: 1.6; opacity: 0.65; margin-bottom: 8px;
+    }
+    .line-calligraphy {
+      display: block; font-family: 'Pinyon Script', cursive;
+      font-size: clamp(80px, 14vw, 128px); color: var(--navy); line-height: 1.0;
+    }
+    .line-calligraphy::after {
+      content: ''; display: block; width: 40px; height: 2px;
+      background: var(--red); margin: 20px auto 0;
+    }
+
+    .sub {
+      font-size: 17px; font-weight: 300; color: var(--navy); letter-spacing: 0.04em;
+      line-height: 1.8; max-width: 420px; font-style: italic; opacity: 0.5; margin-top: 32px;
+    }
+
+    .cta-row { display: flex; gap: 14px; margin-top: 48px; align-items: center; }
+    .btn-primary {
+      background: var(--navy); color: var(--ivory); font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; font-weight: 400; letter-spacing: 0.38em; text-transform: uppercase;
+      padding: 16px 44px; border: none; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .btn-secondary {
+      color: var(--navy); font-family: 'Cormorant Garamond', serif; font-size: 11px;
+      font-weight: 400; letter-spacing: 0.38em; text-transform: uppercase; padding: 16px 44px;
+      border: 1px solid rgba(2,24,43,0.25); text-decoration: none; display: inline-block;
+      background: transparent; cursor: pointer;
+    }
+
+    .flourish-row {
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      margin: 64px 0 0; padding: 0 56px 64px; border-bottom: 1px solid rgba(2,24,43,0.1);
+    }
+    .flourish-line { flex: 1; max-width: 180px; height: 1px; background: rgba(2,24,43,0.15); }
+    .flourish-mark { display: flex; align-items: center; gap: 8px; }
+    .dot-red { width: 4px; height: 4px; background: var(--red); border-radius: 50%; }
+    .dot-blue { width: 4px; height: 4px; background: var(--blue); border-radius: 50%; }
+    .dot-small { width: 3px; height: 3px; background: rgba(2,24,43,0.2); border-radius: 50%; }
+
+    .cards-row { display: flex; justify-content: center; }
+    .card { flex: 1; max-width: 200px; padding: 48px 28px; border-right: 1px solid rgba(2,24,43,0.08); text-align: center; }
+    .card:last-child { border-right: none; }
+    .card-num { font-size: 10px; letter-spacing: 0.45em; color: var(--blue); margin-bottom: 18px; text-transform: uppercase; }
+    .card-title { font-size: 22px; font-weight: 300; font-style: italic; color: var(--navy); margin-bottom: 12px; }
+    .card-body { font-size: 13px; font-weight: 300; color: var(--navy); line-height: 1.75; letter-spacing: 0.03em; opacity: 0.45; }
+    .card-accent { width: 20px; height: 1px; background: var(--red); margin: 18px auto 0; opacity: 0.6; }
+
+    .footer-strip {
+      background: var(--navy); color: var(--ivory); display: flex; justify-content: space-between;
+      align-items: center; padding: 24px 56px; font-size: 11px; letter-spacing: 0.3em;
+      text-transform: uppercase; font-weight: 300;
+    }
+    .footer-strip span { opacity: 0.4; }
+    .footer-red { color: var(--red); opacity: 1 !important; }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <nav class="nav">
+    <span class="nav-logo">Vow &amp; Venue</span>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="checklist.html">Checklist</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <svg class="bg-ornament" width="420" height="420" viewBox="0 0 420 420">
+      <circle cx="210" cy="210" r="200" fill="none" stroke="#02182b" stroke-width="1"/>
+      <circle cx="210" cy="210" r="160" fill="none" stroke="#02182b" stroke-width="1"/>
+      <circle cx="210" cy="210" r="120" fill="none" stroke="#02182b" stroke-width="1"/>
+      <line x1="10" y1="210" x2="410" y2="210" stroke="#02182b" stroke-width="0.5"/>
+      <line x1="210" y1="10" x2="210" y2="410" stroke="#02182b" stroke-width="0.5"/>
+    </svg>
+
+    <p class="eyebrow">Full-service wedding planning</p>
+    <div class="rule-top"></div>
+
+    <div class="headline">
+      <span class="line-small">You take care of the fun stuff. We'll handle</span>
+      <span class="line-calligraphy">the other stuff.</span>
+    </div>
+
+    <p class="sub">Every vendor, every detail, every timeline — handled with care so your day unfolds exactly as you imagined.</p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="index.html">Begin planning</a>
+      <a class="btn-secondary" href="checklist.html">See the checklist</a>
+    </div>
+  </section>
+
+  <div class="flourish-row">
+    <div class="flourish-line"></div>
+    <div class="flourish-mark">
+      <div class="dot-small"></div><div class="dot-red"></div>
+      <div class="dot-blue"></div><div class="dot-red"></div>
+      <div class="dot-small"></div>
+    </div>
+    <div class="flourish-line"></div>
+  </div>
+
+  <div class="cards-row">
+    <div class="card"><p class="card-num">01</p><p class="card-title">Venues</p><p class="card-body">Spaces that match your vision and your guests.</p><div class="card-accent"></div></div>
+    <div class="card"><p class="card-num">02</p><p class="card-title">Catering</p><p class="card-body">From plated dinners to food trucks, we find your fit.</p><div class="card-accent"></div></div>
+    <div class="card"><p class="card-num">03</p><p class="card-title">Florals</p><p class="card-body">Arrangements that set the mood from aisle to table.</p><div class="card-accent"></div></div>
+    <div class="card"><p class="card-num">04</p><p class="card-title">Photography</p><p class="card-body">Every moment worth remembering, captured beautifully.</p><div class="card-accent"></div></div>
+  </div>
+
+  <div class="footer-strip">
+    <span>Est. 2024 — New York</span>
+    <span class="footer-red">&#9679;</span>
+    <span>vowandvenue.com</span>
+  </div>
+</body>
+</html>

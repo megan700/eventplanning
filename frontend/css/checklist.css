@@ -1,0 +1,173 @@
+/* ============================================================
+   checklist.css — Vow & Venue checklist page
+   ============================================================ */
+
+:root {
+  --ivory: #fffcf3;
+  --navy:  #02182b;
+  --blue:  #98c1d9;
+  --red:   #f8333c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--ivory); font-family: 'Cormorant Garamond', Georgia, serif; }
+
+.top-bar { height: 3px; background: var(--navy); }
+
+/* ── Nav ─────────────────────────────────────────────────── */
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 28px; border-bottom: 1px solid rgba(2,24,43,0.1);
+}
+.nav-logo { font-size: 11px; font-weight: 400; letter-spacing: 0.45em; color: var(--navy); text-transform: uppercase; }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-link { font-size: 11px; letter-spacing: 0.2em; color: var(--navy); text-transform: uppercase; opacity: 0.45; text-decoration: none; border: none; background: none; font-family: inherit; cursor: pointer; }
+.nav-link.active { opacity: 1; border-bottom: 1px solid var(--navy); }
+.collab-btn { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--navy); border: 1px solid rgba(2,24,43,0.2); padding: 6px 14px; background: none; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 8px; }
+.collab-avatars { display: flex; }
+.avatar { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); border: 2px solid var(--ivory); display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--navy); margin-left: -6px; }
+.avatar:first-child { margin-left: 0; }
+
+/* ── Setup screen ────────────────────────────────────────── */
+.setup-screen { padding: 40px 28px; max-width: 560px; margin: 0 auto; display: none; }
+.setup-screen.active { display: block; }
+.setup-eyebrow { font-size: 11px; letter-spacing: 0.5em; color: var(--blue); text-transform: uppercase; margin-bottom: 16px; }
+.setup-title { font-size: 28px; font-weight: 300; font-style: italic; color: var(--navy); margin-bottom: 6px; }
+.red-rule { width: 32px; height: 2px; background: var(--red); margin: 16px 0; }
+.setup-sub { font-size: 15px; font-style: italic; font-weight: 300; color: var(--navy); opacity: 0.55; line-height: 1.7; margin-bottom: 32px; }
+.setup-field { margin-bottom: 24px; }
+.setup-label { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--navy); opacity: 0.5; margin-bottom: 10px; display: block; }
+.style-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.style-opt { padding: 9px 18px; border: 1px solid rgba(2,24,43,0.2); font-family: inherit; font-size: 13px; cursor: pointer; color: var(--navy); letter-spacing: 0.1em; background: var(--ivory); transition: all 0.15s; }
+.style-opt.selected { background: var(--navy); color: var(--ivory); border-color: var(--navy); }
+.collab-adder { display: flex; gap: 10px; margin-top: 10px; }
+.collab-adder input { flex: 1; padding: 9px 14px; border: 1px solid rgba(2,24,43,0.2); background: var(--ivory); color: var(--navy); font-family: inherit; font-size: 14px; font-style: italic; outline: none; }
+.collab-adder input:focus { border-color: var(--navy); }
+.add-btn { padding: 9px 18px; background: var(--navy); color: var(--ivory); border: none; cursor: pointer; font-family: inherit; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+.collabs-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+/* Individual collaborator card */
+.collab-card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border: 1px solid rgba(2,24,43,0.1);
+  background: rgba(255,255,255,0.5); gap: 12px;
+  animation: collabIn 0.2s ease;
+}
+@keyframes collabIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.collab-card-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.collab-avatar-lg {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 400; color: var(--navy); letter-spacing: 0.05em;
+}
+.collab-card-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.collab-card-name { font-size: 15px; font-style: italic; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.collab-role-sel { font-family: inherit; font-size: 10px; letter-spacing: 0.2em; border: none; background: transparent; color: var(--blue); cursor: pointer; text-transform: uppercase; outline: none; padding: 0; }
+.collab-card-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.collab-share-btn {
+  font-family: inherit; font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--navy); opacity: 0.45; background: none; border: none; cursor: pointer;
+  padding: 0; transition: opacity 0.15s;
+}
+.collab-share-btn:hover { opacity: 1; }
+.collab-remove { background: none; border: none; cursor: pointer; color: var(--navy); opacity: 0.2; font-size: 16px; line-height: 1; transition: opacity 0.15s; }
+.collab-remove:hover { opacity: 0.5; }
+.share-hint { font-size: 12px; font-style: italic; color: var(--navy); opacity: 0.45; margin-top: 8px; line-height: 1.6; }
+.begin-btn { background: var(--navy); color: var(--ivory); font-family: inherit; font-size: 11px; font-weight: 400; letter-spacing: 0.38em; text-transform: uppercase; padding: 15px 44px; border: none; cursor: pointer; margin-top: 8px; }
+
+/* ── Checklist screen ────────────────────────────────────── */
+.checklist-screen { display: none; }
+.checklist-screen.active { display: block; }
+.hero { text-align: center; padding: 36px 28px 24px; }
+.hero-script { font-family: 'Pinyon Script', cursive; font-size: 56px; color: var(--navy); line-height: 1; }
+.hero-sub { font-size: 14px; font-style: italic; color: var(--navy); opacity: 0.45; margin-top: 12px; }
+
+.progress-wrap { max-width: 540px; margin: 0 auto 24px; padding: 0 28px; }
+.progress-meta { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.progress-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--navy); opacity: 0.4; }
+.progress-count { font-size: 12px; font-style: italic; color: var(--navy); opacity: 0.55; }
+.progress-track { height: 1px; background: rgba(2,24,43,0.1); }
+.progress-fill { height: 1px; background: var(--navy); transition: width 0.5s ease; }
+
+.phase-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid rgba(2,24,43,0.1); padding: 0 28px; scrollbar-width: none; }
+.phase-tabs::-webkit-scrollbar { display: none; }
+.phase-tab { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--navy); opacity: 0.35; cursor: pointer; padding: 11px 18px; border: none; background: none; font-family: inherit; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: opacity 0.15s; }
+.phase-tab:hover { opacity: 0.6; }
+.phase-tab.active { opacity: 1; border-bottom-color: var(--navy); }
+.phase-tab.done-phase { opacity: 0.4; }
+.phase-dot { display: inline-block; width: 5px; height: 5px; background: var(--red); border-radius: 50%; margin-right: 5px; vertical-align: middle; opacity: 0; }
+.phase-tab.done-phase .phase-dot { opacity: 1; }
+
+.checklist-body { padding: 20px 28px; max-width: 640px; margin: 0 auto; }
+.phase-header { margin-bottom: 18px; }
+.phase-title { font-size: 22px; font-weight: 300; font-style: italic; color: var(--navy); margin-bottom: 3px; }
+.phase-sub { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blue); }
+
+.section { margin-bottom: 24px; }
+.section-label { font-size: 10px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--navy); opacity: 0.3; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(2,24,43,0.07); }
+
+/* ── Task rows ───────────────────────────────────────────── */
+.task-wrap { border-bottom: 1px solid rgba(2,24,43,0.05); }
+.task-wrap:last-child { border-bottom: none; }
+.task { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; cursor: pointer; }
+.task:hover .task-text { opacity: 0.7; }
+.task-check { width: 15px; height: 15px; border: 1px solid rgba(2,24,43,0.3); flex-shrink: 0; margin-top: 3px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.task.done .task-check { background: var(--navy); border-color: var(--navy); }
+.task.done .task-check::after { content: ''; display: block; width: 7px; height: 4px; border-left: 1.5px solid var(--ivory); border-bottom: 1.5px solid var(--ivory); transform: rotate(-45deg) translate(1px,-1px); }
+.task-main { flex: 1; }
+.task-top { display: flex; align-items: baseline; gap: 10px; }
+.task-text { font-size: 15px; font-weight: 300; color: var(--navy); line-height: 1.4; transition: opacity 0.15s; flex: 1; }
+.task.done .task-text { opacity: 0.3; text-decoration: line-through; }
+.task-completer { font-size: 10px; letter-spacing: 0.15em; color: var(--blue); text-transform: uppercase; flex-shrink: 0; }
+.task-note { font-size: 12px; font-style: italic; color: var(--navy); opacity: 0.38; margin-top: 2px; line-height: 1.5; }
+.expand-btn { font-size: 10px; letter-spacing: 0.15em; color: var(--navy); opacity: 0.25; background: none; border: none; cursor: pointer; font-family: inherit; text-transform: uppercase; padding: 0; margin-left: auto; flex-shrink: 0; transition: opacity 0.15s; }
+.expand-btn:hover { opacity: 0.6; }
+
+/* ── Expanded guidance ───────────────────────────────────── */
+.task-detail { display: none; padding: 12px 0 8px 27px; border-top: 1px solid rgba(2,24,43,0.06); margin-top: 2px; }
+.task-detail.open { display: block; }
+.detail-guidance { font-size: 13px; font-style: italic; color: var(--navy); opacity: 0.6; line-height: 1.7; margin-bottom: 10px; }
+.detail-tips { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.detail-tips li { font-size: 12px; color: var(--navy); opacity: 0.5; padding-left: 12px; position: relative; line-height: 1.6; }
+.detail-tips li::before { content: '—'; position: absolute; left: 0; opacity: 0.5; }
+.detail-price { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+.detail-action { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--navy); background: none; border: 1px solid rgba(2,24,43,0.2); padding: 7px 16px; cursor: pointer; font-family: inherit; margin-right: 8px; transition: all 0.15s; }
+.detail-action:hover { background: var(--navy); color: var(--ivory); border-color: var(--navy); }
+
+/* ── Cross-sell cards ────────────────────────────────────── */
+.xsell { background: #fff; border: 1px solid rgba(2,24,43,0.09); padding: 14px 16px; margin: 4px 0 8px 27px; display: none; }
+.xsell.visible { display: flex; gap: 12px; align-items: flex-start; animation: fadeSlide 0.3s ease; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.xsell-icon { width: 28px; height: 28px; background: rgba(2,24,43,0.04); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.xsell-icon svg { width: 14px; height: 14px; opacity: 0.5; }
+.xsell-body { flex: 1; }
+.xsell-partner { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--blue); margin-bottom: 2px; }
+.xsell-headline { font-size: 13px; font-weight: 300; color: var(--navy); line-height: 1.4; margin-bottom: 3px; }
+.xsell-why { font-size: 12px; font-style: italic; color: var(--navy); opacity: 0.45; line-height: 1.5; margin-bottom: 8px; }
+.xsell-cta { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ivory); background: var(--navy); padding: 6px 14px; border: none; cursor: pointer; font-family: inherit; }
+.xsell-dismiss { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--navy); opacity: 0.25; background: none; border: none; cursor: pointer; font-family: inherit; margin-left: 10px; }
+
+/* ── OCR / address import widget ─────────────────────────── */
+.ocr-widget { background: rgba(2,24,43,0.03); border: 1px dashed rgba(2,24,43,0.15); padding: 16px; margin: 4px 0 8px 27px; display: none; }
+.ocr-widget.visible { display: block; animation: fadeSlide 0.3s ease; }
+.ocr-title { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--navy); opacity: 0.5; margin-bottom: 8px; }
+.ocr-options { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.ocr-opt { font-size: 12px; letter-spacing: 0.1em; padding: 7px 14px; border: 1px solid rgba(2,24,43,0.18); background: var(--ivory); color: var(--navy); cursor: pointer; font-family: inherit; font-style: italic; transition: all 0.15s; }
+.ocr-opt:hover { border-color: var(--navy); }
+.ocr-hint { font-size: 12px; font-style: italic; color: var(--navy); opacity: 0.4; line-height: 1.6; }
+.ocr-share { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(2,24,43,0.08); }
+.ocr-share-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+.ocr-share-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ocr-share-input { flex: 1; min-width: 160px; padding: 7px 12px; border: 1px solid rgba(2,24,43,0.15); background: var(--ivory); color: var(--navy); font-family: inherit; font-size: 13px; font-style: italic; outline: none; }
+.ocr-share-btn { padding: 7px 14px; background: transparent; border: 1px solid rgba(2,24,43,0.2); color: var(--navy); font-family: inherit; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+
+/* ── Collaborator panel overlay ──────────────────────────── */
+.panel-overlay { position: fixed; inset: 0; background: rgba(2,24,43,0.3); z-index: 100; display: none; align-items: center; justify-content: center; }
+.panel-overlay.open { display: flex; }
+.panel { background: var(--ivory); padding: 32px; max-width: 420px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; }
+.panel-title { font-size: 20px; font-weight: 300; font-style: italic; color: var(--navy); margin-bottom: 4px; }
+.panel-sub { font-size: 12px; font-style: italic; color: var(--navy); opacity: 0.45; margin-bottom: 20px; line-height: 1.6; }
+.panel-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--navy); opacity: 0.4; }

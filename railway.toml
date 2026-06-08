@@ -1,0 +1,22 @@
+[build]
+# Tell Railway to build from the backend subdirectory
+dockerfilePath = "backend/Dockerfile"
+buildCommand   = ""
+
+[deploy]
+startCommand  = "sh -c 'uvicorn api.main:app --host 0.0.0.0 --port $PORT'"
+healthcheckPath    = "/api/health"
+healthcheckTimeout = 30
+restartPolicyType  = "on_failure"
+
+# Environment variables — set these in the Railway dashboard, not here.
+# Required:
+#   ANTHROPIC_API_KEY
+#   STRIPE_SECRET_KEY
+#   STRIPE_WEBHOOK_SECRET
+#   STRIPE_PRICE_ID
+#   STRIPE_SUCCESS_URL
+#   STRIPE_CANCEL_URL
+#   TOPUP_CHECKOUT_URL
+#   ALLOWED_ORIGIN          ← your Vercel/Netlify frontend URL
+#   REDIS_URL               ← injected automatically by Railway Redis plugin
