@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vow &amp; Venue — Contract Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <nav class="nav">
+    <span class="nav-logo">Vow &amp; Venue</span>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html" onclick="sessionStorage.setItem('openChat','1')">Plan</a>
+      <a class="nav-link" href="checklist.html">Checklist</a>
+      <a class="nav-link disabled" href="results.html" id="nav-results-link">Results</a>
+      <a class="nav-link active" href="contracts.html">Contracts</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Vendor contract review</p>
+    <h1>Read the fine print.</h1>
+    <div class="red-rule" style="margin: 12px auto 0;"></div>
+  </header>
+
+  <main class="contracts-page-body">
+
+    <!-- Upload panel -->
+    <div class="contracts-upload-panel" id="contracts-upload-panel">
+      <p class="contracts-page-sub">Upload any vendor contract as a PDF. Claude reads every clause and flags hidden fees, one-sided cancellation terms, liability gaps, and missing protections — in plain language.</p>
+
+      <div class="contract-drop-zone" id="contract-drop-zone"
+           ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)"
+           onclick="document.getElementById('contract-file-input').click()">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.3;margin-bottom:12px">
+          <path d="M7 4h15l8 8v21H7V4z" stroke="#02182b" stroke-width="1.2" fill="none"/>
+          <path d="M22 4v8h8" stroke="#02182b" stroke-width="1.2"/>
+          <path d="M14 17v10M11 23l3 4 3-4" stroke="#02182b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="contract-drop-label">Drop PDF here or <span class="contract-drop-link">browse files</span></div>
+        <div class="contract-drop-hint">Max 10 MB · PDF only · deleted immediately after analysis</div>
+      </div>
+      <input type="file" id="contract-file-input" accept="application/pdf,.pdf"
+             style="display:none" onchange="fileSelected(event)">
+
+      <div class="contract-file-chosen" id="contract-file-chosen" style="display:none">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h7l3 3v8H2V2z" stroke="#02182b" stroke-width="1" fill="none"/><path d="M9 2v3h3" stroke="#02182b" stroke-width="1"/></svg>
+        <span id="contract-filename">contract.pdf</span>
+        <button class="contract-clear-btn" onclick="clearFile()">×</button>
+      </div>
+
+      <button class="contract-analyze-btn" id="contract-submit-btn" onclick="submitContract()" disabled>
+        Analyze contract →
+      </button>
+    </div>
+
+    <!-- Loading state -->
+    <div class="contracts-loading-panel" id="contracts-loading-panel" style="display:none">
+      <p class="contract-eyebrow">Reviewing your contract</p>
+      <div class="contracts-page-title">Reading every clause…</div>
+      <div class="red-rule" style="margin: 14px auto 32px;"></div>
+      <div class="contract-loading-dots"><span></span><span></span><span></span></div>
+      <p class="contracts-page-sub" style="margin-top: 24px;">Claude is analyzing the full document. This takes about 15–20 seconds.</p>
+    </div>
+
+    <!-- Results state -->
+    <div class="contracts-results-panel" id="contracts-results-panel" style="display:none">
+      <div class="contracts-results-header">
+        <div>
+          <p class="contract-eyebrow" id="page-vendor-type">Contract review</p>
+          <div class="contracts-page-title" id="page-vendor-name">Your contract</div>
+        </div>
+        <div class="contract-score-ring" id="contract-score-ring">
+          <svg viewBox="0 0 56 56" class="score-svg">
+            <circle cx="28" cy="28" r="22" class="score-track"/>
+            <circle cx="28" cy="28" r="22" class="score-arc" id="score-arc"/>
+          </svg>
+          <div class="score-num" id="score-num">—</div>
+        </div>
+      </div>
+      <div class="red-rule" style="margin: 16px 0 24px;"></div>
+
+      <p class="contract-summary" id="contract-summary"></p>
+
+      <div id="contract-findings"></div>
+
+      <div id="contract-missing-wrap" style="display:none">
+        <div class="contract-section-label">Missing protections</div>
+        <ul class="contract-missing-list" id="contract-missing-list"></ul>
+      </div>
+
+      <div id="contract-positives-wrap" style="display:none">
+        <div class="contract-section-label">What's in your favor</div>
+        <ul class="contract-positives-list" id="contract-positives-list"></ul>
+      </div>
+
+      <button class="contract-analyze-btn" onclick="resetContract()" style="margin-top: 40px;">
+        Analyze another contract →
+      </button>
+    </div>
+
+  </main>
+
+  <footer style="background: var(--navy); color: var(--ivory); padding: 40px 48px; text-align: center; margin-top: 80px;">
+    <p style="font-family: var(--serif); font-size: 10px; letter-spacing: 0.45em; text-transform: uppercase; opacity: 0.4;">
+      Vow &amp; Venue &nbsp;·&nbsp; All rights reserved
+    </p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/contracts-page.js"></script>
+</body>
+</html>
